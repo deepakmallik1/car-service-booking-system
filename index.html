@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AutoCare - Car Service</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🚗 AutoCare</div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/booking">Book Service</a>
+        <a href="/bookings">Bookings</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Mallik Professional Car Service</h1>
+
+        <p>
+            Keep your car healthy, safe and ready for the road.
+        </p>
+
+        <a class="btn" href="/booking">
+            Book Your Service
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="services">
+
+    <h2>Our Services</h2>
+
+    <div class="service-container">
+
+        <div class="service-card">
+            <div class="icon">🔧</div>
+            <h3>General Service</h3>
+            <p>Complete inspection and maintenance.</p>
+            <strong>₹1,499</strong>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🛢️</div>
+            <h3>Oil Change</h3>
+            <p>Engine oil and filter replacement.</p>
+            <strong>₹999</strong>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">❄️</div>
+            <h3>AC Service</h3>
+            <p>Complete car AC inspection and service.</p>
+            <strong>₹1,299</strong>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🛞</div>
+            <h3>Brake Service</h3>
+            <p>Brake inspection and maintenance.</p>
+            <strong>₹1,799</strong>
+
+    </div>
+        <div class="service-card">
+            <div class="icon">🛞</div>
+            <h3>All services</h3>
+            <p>All services combo including all type services.</p>
+            <strong>₹5,100</strong>
+
+    </div>
+    <div class="total-box">
+    Total Amount:
+    <span class="total-amount">
+        ₹{{ total_amount }}
+    </span>
+</div>
+
+</section>
+
+
+<footer>
+
+    <p>© 2026 AutoCare | Car Service Booking System</p>
+
+</footer>
+
+</body>
+</html>

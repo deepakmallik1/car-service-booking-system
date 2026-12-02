@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Book Car Service</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">🚗 AutoCare</div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/booking">Book Service</a>
+        <a href="/bookings">Bookings</a>
+    </div>
+
+</nav>
+
+
+<div class="form-container">
+
+    <h1>Book Your Car Service</h1>
+
+    <form method="POST">
+
+        <label>Customer Name</label>
+
+        <input type="text"
+               name="name"
+               placeholder="Enter your name"
+               required>
+
+
+        <label>Phone Number</label>
+
+        <input type="tel"
+               name="phone"
+               placeholder="Enter phone number"
+               required>
+
+
+        <label>Car Model</label>
+
+        <input type="text"
+               name="car_model"
+               placeholder="Example: Maruti Swift"
+               required>
+
+
+        <h3 class="service-heading">Choose Your Services</h3>
+
+<div class="service-grid">
+
+    <label class="service-card">
+        <input type="checkbox"
+               name="services"
+               value="General Service"
+               data-price="1499">
+
+        <div class="service-icon">🔧</div>
+
+        <div class="service-info">
+            <h4>General Service</h4>
+            <p>Complete car inspection & maintenance</p>
+            <span>₹1,499</span>
+        </div>
+
+        <div class="check-mark">✓</div>
+    </label>
+
+    <label class="service-card">
+        <input type="checkbox"
+               name="services"
+               value="All services"
+               data-price="5100">
+
+        <div class="service-icon">🔧</div>
+
+        <div class="service-info">
+            <h4>All services</h4>
+            <p>All services combo including all type services.</p>
+            <span>₹5,100</span>
+        </div>
+
+        <div class="check-mark">✓</div>
+    </label>
+
+
+    <label class="service-card">
+        <input type="checkbox"
+               name="services"
+               value="Oil Change"
+               data-price="999">
+
+        <div class="service-icon">🛢️</div>
+
+        <div class="service-info">
+            <h4>Oil Change</h4>
+            <p>Engine oil & filter replacement</p>
+            <span>₹999</span>
+        </div>
+
+        <div class="check-mark">✓</div>
+    </label>
+
+
+    <label class="service-card">
+        <input type="checkbox"
+               name="services"
+               value="AC Service"
+               data-price="1299">
+
+        <div class="service-icon">❄️</div>
+
+        <div class="service-info">
+            <h4>AC Service</h4>
+            <p>AC inspection & cooling check</p>
+            <span>₹1,299</span>
+        </div>
+
+        <div class="check-mark">✓</div>
+    </label>
+
+
+    <label class="service-card">
+        <input type="checkbox"
+               name="services"
+               value="Brake Service"
+               data-price="1799">
+
+        <div class="service-icon">🛞</div>
+
+        <div class="service-info">
+            <h4>Brake Service</h4>
+            <p>Brake inspection & maintenance</p>
+            <span>₹1,799</span>
+        </div>
+
+        
+
+        <div class="check-mark">✓</div>
+    </label>
+
+</div>
+
+
+<div class="total-box">
+
+    <div>
+        <small>Estimated Total</small>
+        <h2 id="total">₹0</h2>
+    </div>
+
+    <div class="selected-count">
+        <span id="count">0</span> Services Selected
+    </div>
+
+</div>
+
+        </select>
+
+
+        <label>Booking Date</label>
+
+        <input type="date"
+               name="booking_date"
+               required>
+
+
+        <label>Booking Time</label>
+
+        <select name="booking_time" required>
+
+            <option value="">
+                Select Time
+            </option>
+
+            <option value="09:00 AM">
+                09:00 AM
+            </option>
+
+            <option value="11:00 AM">
+                11:00 AM
+            </option>
+
+            <option value="01:00 PM">
+                01:00 PM
+            </option>
+
+            <option value="03:00 PM">
+                03:00 PM
+            </option>
+
+            <option value="05:00 PM">
+                05:00 PM
+            </option>
+
+        </select>
+
+
+        <button type="submit">
+            Confirm Booking
+        </button>
+
+    </form>
+
+</div>
+<script>
+
+const services = document.querySelectorAll(
+    '.service-card input'
+);
+
+const total = document.getElementById('total');
+
+const count = document.getElementById('count');
+
+
+services.forEach(function(service) {
+
+    service.addEventListener('change', function() {
+
+        let totalPrice = 0;
+        let selectedServices = 0;
+
+        services.forEach(function(item) {
+
+            if (item.checked) {
+
+                totalPrice += Number(item.dataset.price);
+                selectedServices++;
+
+            }
+
+        });
+
+        total.innerText =
+            "₹" + totalPrice.toLocaleString("en-IN");
+
+        count.innerText = selectedServices;
+
+    });
+
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,764 @@
+** {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    margin: 0;
+    color: #222;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7")
+        center center / cover fixed no-repeat;
+
+    min-height: 100vh;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav {
+    height: 70px;
+
+    background: #111827;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8%;
+}
+
+.logo {
+    color: white;
+
+    font-size: 25px;
+
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: #38bdf8;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 500px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("https://images.unsplash.com/photo-1727893119356-1702fe921cf9")
+        center / cover;
+}
+
+.hero-content {
+    color: white;
+}
+
+.hero h1 {
+    font-size: 48px;
+
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 20px;
+
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+
+    padding: 14px 30px;
+
+    background: #2563eb;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 7px;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   HOME PAGE SERVICES
+========================= */
+
+.services {
+    padding: 60px 5%;
+
+    text-align: center;
+}
+
+.services h2 {
+    color: white;
+
+    font-size: 38px;
+
+    margin-bottom: 35px;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+
+/* Service cards container */
+
+.service-container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 20px;
+
+    max-width: 1400px;
+
+    margin: auto;
+}
+
+
+/* Homepage card */
+
+.service-container .service-card {
+    min-height: 260px;
+
+    padding: 25px 18px;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+
+/* Hover */
+
+.service-container .service-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 18px 35px rgba(0, 0, 0, 0.35);
+}
+
+
+/* Homepage icon */
+
+.service-container .icon {
+    width: 65px;
+
+    height: 65px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 15px;
+
+    background: #eff6ff;
+
+    border-radius: 50%;
+
+    font-size: 34px;
+}
+
+
+/* Homepage title */
+
+.service-container .service-card h3 {
+    margin: 5px 0 10px;
+
+    font-size: 20px;
+
+    color: #111827;
+
+    line-height: 1.2;
+}
+
+
+/* Homepage description */
+
+.service-container .service-card p {
+    max-width: 210px;
+
+    margin: 0 auto 12px;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    color: #6b7280;
+}
+
+
+/* Homepage price */
+
+.service-container .service-card strong {
+    font-size: 20px;
+
+    color: #2563eb;
+}
+
+
+/* =========================
+   BOOKING FORM
+========================= */
+
+.form-container {
+    width: 90%;
+
+    max-width: 650px;
+
+    margin: 50px auto;
+
+    padding: 40px;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35);
+
+    backdrop-filter: blur(10px);
+}
+
+.form-container h1 {
+    text-align: center;
+
+    font-size: 32px;
+
+    margin-bottom: 30px;
+
+    color: #111827;
+}
+
+
+/* Form labels */
+
+form label {
+    display: block;
+
+    margin-top: 15px;
+
+    margin-bottom: 7px;
+
+    font-weight: bold;
+}
+
+
+/* Inputs */
+
+form input,
+form select {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    font-size: 15px;
+}
+
+form input:focus,
+form select:focus {
+    outline: none;
+
+    border-color: #2563eb;
+}
+
+
+/* Button */
+
+form button {
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 25px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+form button:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   BOOKING PAGE SERVICES
+========================= */
+
+.service-heading {
+    margin-top: 30px;
+
+    margin-bottom: 18px;
+
+    font-size: 21px;
+
+    color: #111827;
+}
+
+
+/* Booking service grid */
+
+.service-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+
+/* Booking service card */
+
+.service-grid .service-card {
+    position: relative;
+
+    min-height: 150px;
+
+    padding: 18px;
+
+    background: #ffffff;
+
+    border: 2px solid #e5e7eb;
+
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    text-align: left;
+
+    transition: all 0.25s ease;
+}
+
+
+/* Booking card hover */
+
+.service-grid .service-card:hover {
+    border-color: #2563eb;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+
+/* Hide checkbox */
+
+.service-grid .service-card input {
+    position: absolute;
+
+    opacity: 0;
+}
+
+
+/* Selected booking card */
+
+.service-grid .service-card:has(input:checked) {
+    border-color: #2563eb;
+
+    background: #eff6ff;
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.15);
+}
+
+
+/* Booking icon */
+
+.service-grid .service-icon {
+    width: 55px;
+
+    height: 55px;
+
+    min-width: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #f1f5f9;
+
+    border-radius: 12px;
+
+    font-size: 28px;
+}
+
+
+/* Booking information */
+
+.service-grid .service-info {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.service-grid .service-info h4 {
+    margin: 0 0 5px;
+
+    font-size: 17px;
+
+    color: #111827;
+}
+
+.service-grid .service-info p {
+    margin: 0 0 7px;
+
+    font-size: 12px;
+
+    color: #6b7280;
+
+    line-height: 1.4;
+}
+
+.service-grid .service-info span {
+    font-size: 16px;
+
+    font-weight: bold;
+
+    color: #2563eb;
+}
+
+
+/* Check mark */
+
+.check-mark {
+    position: absolute;
+
+    top: 10px;
+
+    right: 10px;
+
+    width: 23px;
+
+    height: 23px;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #2563eb;
+
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+
+/* Show check when selected */
+
+.service-grid .service-card:has(input:checked) .check-mark {
+    display: flex;
+}
+
+
+/* =========================
+   TOTAL PRICE
+========================= */
+
+.total-box {
+    margin-top: 25px;
+
+    padding: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    background: #111827;
+
+    color: white;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.total-box small {
+    color: #cbd5e1;
+
+    font-size: 13px;
+}
+
+.total-box h2 {
+    margin: 5px 0 0;
+
+    font-size: 28px;
+}
+
+.selected-count {
+    padding: 8px 12px;
+
+    background: #2563eb;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   BOOKINGS TABLE
+========================= */
+
+.booking-container {
+    padding: 50px 5%;
+}
+
+.booking-container h1 {
+    text-align: center;
+
+    margin-bottom: 30px;
+
+    color: white;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: white;
+}
+
+th,
+td {
+    padding: 14px;
+
+    border-bottom: 1px solid #ddd;
+
+    text-align: center;
+}
+
+th {
+    background: #111827;
+
+    color: white;
+}
+
+.delete {
+    color: red;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+.no-bookings {
+    text-align: center;
+
+    font-size: 20px;
+
+    color: white;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #111827;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 25px;
+
+    margin-top: 50px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 1200px) {
+
+    .service-container {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .service-container {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        padding: 0 4%;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .form-container {
+        width: 92%;
+
+        margin: 30px auto;
+
+        padding: 25px 20px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .total-box {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+}

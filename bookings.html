@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Bookings</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .total-box {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f2f2f2;
+    border-radius: 8px;
+    text-align: right;
+    font-size: 24px;
+    font-weight: bold;
+    color: #000000;
+    border: 2px solid #000000;
+}
+
+.total-amount {
+    color: #000000;
+    font-weight: bold;
+    font-size: 26px;
+}
+        
+
+        @media print {
+
+            nav,
+            .print-btn,
+            .delete,
+            th:last-child,
+            td:last-child {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+            }
+
+            .booking-container {
+                width: 100%;
+                margin: 0;
+                padding: 10px;
+            }
+
+            .booking-header {
+                display: block;
+                text-align: center;
+            }
+
+            .booking-header h1 {
+                margin-bottom: 10px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            th,
+            td {
+                border: 1px solid #000 !important;
+                padding: 8px;
+                color: #000 !important;
+            }
+
+            th {
+                background: #eee !important;
+            }
+
+            .total-box {
+                border: 1px solid #000;
+                background: white !important;
+                color: black !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<nav>
+
+    <div class="logo">🚗 AutoCare</div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/booking">Book Service</a>
+
+        <a href="/bookings">Bookings</a>
+
+    </div>
+
+</nav>
+
+
+<div class="booking-container">
+
+    <div class="booking-header">
+
+        <h1>All Service Bookings</h1>
+
+        {% if bookings %}
+
+        <button class="print-btn"
+                onclick="window.print()">
+
+            🖨️ Print Bookings
+
+        </button>
+
+        {% endif %}
+
+    </div>
+
+
+    {% if bookings %}
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Name</th>
+
+                    <th>Phone</th>
+
+                    <th>Car</th>
+
+                    <th>Service</th>
+
+                    <th>Date</th>
+
+                    <th>Time</th>
+
+                    <th>Amount</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for booking in bookings %}
+
+                <tr>
+
+                    <td>{{ booking.id }}</td>
+
+                    <td>{{ booking.name }}</td>
+
+                    <td>{{ booking.phone }}</td>
+
+                    <td>{{ booking.car_model }}</td>
+
+                    <td>{{ booking.service }}</td>
+
+                    <td>{{ booking.booking_date }}</td>
+
+                    <td>{{ booking.booking_time }}</td>
+
+                    <td class="amount">
+                        ₹{{ booking.amount }}
+                    </td>
+
+                    <td>
+
+                        <a class="delete"
+                           href="/delete/{{ booking.id }}"
+                           onclick="return confirm('Delete this booking?')">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="total-box">
+
+        Total Amount:
+        <span class="total-amount">
+            ₹{{ total_amount }}
+        </span>
+
+    </div>
+
+
+    {% else %}
+
+    <p class="no-bookings">
+        No bookings found.
+    </p>
+
+    {% endif %}
+
+</div>
+
+
+</body>
+
+</html>
